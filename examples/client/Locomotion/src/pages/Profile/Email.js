@@ -56,7 +56,7 @@ const Email = () => {
   };
 
   const emailSchema = yup.object().shape({
-    email: yup.string().required().email().matches(EMAIL_PATTERN),
+    email: yup.string().required().matches(EMAIL_PATTERN),
   });
 
   const onChange = async (value) => {
