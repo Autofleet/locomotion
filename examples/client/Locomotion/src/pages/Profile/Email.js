@@ -14,6 +14,7 @@ import { MAIN_ROUTES } from '../routes';
 import { UserContext } from '../../context/user';
 import { PageContainer, ContentContainer } from '../styles';
 import * as navigationService from '../../services/navigation';
+import EMAIL_PATTERN from '../../lib/emailPattern';
 
 const Email = () => {
   const route = useRoute();
@@ -55,8 +56,7 @@ const Email = () => {
   };
 
   const emailSchema = yup.object().shape({
-    // eslint-disable-next-line no-useless-escape
-    email: yup.string().required().email().matches(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/),
+    email: yup.string().required().email().matches(EMAIL_PATTERN),
   });
 
   const onChange = async (value) => {
